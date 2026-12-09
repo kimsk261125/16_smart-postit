@@ -16,9 +16,15 @@
 .note .style-tools button.active{background:#174b9b;color:white}
 @media (min-width:700px){.board.desk .note{width:245px}.board.desk{min-height:80vh}}
  .board.desk .note:focus-within{box-shadow:2px 6px 16px #0003} .note .drawing{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important} .note .created-at{margin-top:9px;padding-top:7px;border-top:1px solid #0000001c;font-size:11px;color:#46505b;letter-spacing:.1px;text-align:right;font-variant-numeric:tabular-nums}
+/* v1.3.8: fixed workspace frame, zoom only the note board */
+.board-viewport{height:clamp(350px,68dvh,950px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid #d4d2c9;border-radius:12px;background:#eae5d9;touch-action:pan-x pan-y}
+.board-viewport .board{transform-origin:top left;margin:0;min-height:100%}
+.zoom-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.zoom-controls button{padding:8px 12px;font-size:13px}
+.zoom-controls output{font-size:13px;font-weight:700;min-width:48px;text-align:center}
 </style></head><body>
-<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.3.7 · 터치 시 맨 앞으로 · 손가락 필기 개선 · 여러 장 자유 배치 · 바로 필기 · 자유 배치 · 자동 저장 · 백업</small><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체 상태</option><option value="open">진행·예정</option><option value="done">완료</option></select><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
-<main class="wrap"><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="board" id="board"></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
+<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.3.8 · 화면 고정·내용만 확대축소 · 터치 시 맨 앞으로 · 손가락 필기 개선 · 여러 장 자유 배치 · 바로 필기 · 자유 배치 · 자동 저장 · 백업</small><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체 상태</option><option value="open">진행·예정</option><option value="done">완료</option></select><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
+<main class="wrap"><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
 <dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
 <script>
 (()=>{'use strict';
@@ -28,6 +34,7 @@ const categories=['회사 업무','앱 개발','앱 테스트','개선 아이디
 const categoryColors={'회사 업무':'yellow','앱 개발':'blue','앱 테스트':'purple','개선 아이디어':'pink','개인 일정':'green','중요 메모':'orange'};
 const apps=['1. 미리알림','2. 스마트 ID','3. 가계부','4. 차계부','5. 전화번호부','6. 스마트 회화','7. 스마트 텍스트 편집기','8. 스마트 메모','11. QR코드 생성기','13. 운동코치','14. 장바구니','15. 은행자산관리','16. 스마트포스트잇'];
 let notes=[],desk=false,activePointers=new Map(),saveTimer=null,lastPenAt=0;
+ let boardZoom=1;
  let highestZ=0;
 const defaultPhrases=['업무','개인','앱개발'];
 let phrases=defaultPhrases.slice();
@@ -95,7 +102,22 @@ function bringFront(card,n){
   scheduleSave();
  }
  function focusNote(card,n){bringFront(card,n)}
- function render(){syncVisibleEdits();const board=$('board');board.replaceChildren();board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'여러 장을 펼치고 손잡이로 이동 · 터치한 메모가 맨 앞으로 · 위치 자동 저장':'손가락 필기 · 새 메모 맨 위 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
+ function setBoardZoom(value){
+  boardZoom=Math.max(.6,Math.min(2.5,Math.round(value*100)/100));
+  $('board').style.zoom=String(boardZoom);
+  $('zoomValue').textContent=Math.round(boardZoom*100)+'%';
+ }
+ $('zoomIn').onclick=()=>setBoardZoom(boardZoom+.15);
+ $('zoomOut').onclick=()=>setBoardZoom(boardZoom-.15);
+ $('zoomReset').onclick=()=>setBoardZoom(1);
+ // Two-finger gestures on the workspace affect the board, not the browser page.
+ const viewport=$('boardViewport');let pinchStart=null;
+ const distance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+ viewport.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchStart={distance:distance(e.touches),zoom:boardZoom};e.preventDefault()}},{passive:false});
+ viewport.addEventListener('touchmove',e=>{if(e.touches.length===2){if(!pinchStart)pinchStart={distance:distance(e.touches),zoom:boardZoom};e.preventDefault();setBoardZoom(pinchStart.zoom*distance(e.touches)/Math.max(1,pinchStart.distance))}},{passive:false});
+ viewport.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null},{passive:true});
+ viewport.addEventListener('touchcancel',()=>{pinchStart=null},{passive:true});
+ function render(){syncVisibleEdits();const board=$('board');board.replaceChildren();board.style.zoom=String(boardZoom);board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'여러 장을 펼치고 손잡이로 이동 · 터치한 메모가 맨 앞으로 · 위치 자동 저장':'손가락 필기 · 새 메모 맨 위 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
 let handle=el('div','drag-handle','⠿ 이동 / 순서 변경');card.append(handle);
 let meta=el('div','meta',(n.pinned?'📌 ':'')+n.category+(n.app?' · '+n.app:'')+(n.due?' · '+n.due:'')+(n.done?' · 완료':''));card.append(meta);
 let title=el('input','title-input');title.value=n.title;title.placeholder='제목 (선택)';title.setAttribute('aria-label','포스트잇 제목');title.addEventListener('input',()=>{n.title=title.value.slice(0,100);scheduleSave()});card.append(title);
@@ -112,7 +134,7 @@ board.append(card);setupDrag(handle,card,n);});$('empty').hidden=list.length>0;i
 function setupDrag(handle,card,n){
  let start=null,activePointer=null;
  function begin(x,y,id){if(start)return;start={x,y,left:parseFloat(card.style.left)||0,top:parseFloat(card.style.top)||0};activePointer=id;bringFront(card,n);card.classList.add('dragging')}
- function move(x,y){if(!start||!desk)return;const board=$('board');card.style.left=Math.max(0,Math.min(Math.max(0,board.clientWidth-card.offsetWidth),start.left+x-start.x))+'px';card.style.top=Math.max(0,start.top+y-start.y)+'px'}
+ function move(x,y){if(!start||!desk)return;const board=$('board');card.style.left=Math.max(0,Math.min(Math.max(0,board.clientWidth-card.offsetWidth),start.left+(x-start.x)/boardZoom))+'px';card.style.top=Math.max(0,start.top+(y-start.y)/boardZoom)+'px'}
  function endMove(x,y){if(!start)return;const moved=Math.hypot(x-start.x,y-start.y)>8;
   if(desk&&moved){n.x=parseFloat(card.style.left)||0;n.y=parseFloat(card.style.top)||0;save();render()}
   else if(!desk&&moved){const other=document.elementFromPoint(x,y)?.closest('.note');if(other&&other.dataset.id!==n.id){const target=notes.find(a=>a.id===other.dataset.id);const ids=sorted().map(a=>a.id).filter(id=>id!==n.id);ids.splice(ids.indexOf(target.id),0,n.id);ids.forEach((id,i)=>{const item=notes.find(a=>a.id===id);item.order=ids.length-i});save();render()}else render()}
