@@ -94,8 +94,22 @@
 .fullscreen-content .note .photo-gallery{grid-template-columns:repeat(auto-fill,minmax(72px,90px));gap:5px}
 .fullscreen-content .note .photo-item img{height:72px}
 @media(max-width:530px){.fullscreen-content .note .sg-compact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.fullscreen-content .note .sg-compact-field:last-child{grid-column:1/-1}.fullscreen-content .note .sg-compact-field:last-child .phrase-tools select{flex:1 1 110px;width:auto}}
+
+/* v1.5.4: iPad fullscreen: writing canvas visible on first screen */
+.fullscreen-content .note .sg-full-workspace{display:grid;grid-template-columns:minmax(200px,29%) minmax(0,1fr);gap:12px;align-items:start;margin:6px 0}
+.fullscreen-content .note .sg-full-sidebar{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fullscreen-content .note .sg-full-writing{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fullscreen-content .note .sg-full-writing .drawing{height:clamp(260px,48dvh,600px)!important;flex:none;background:#ffffff80}
+.fullscreen-content .note .sg-full-writing .drawing-tools{margin:0 0 3px}
+.fullscreen-content .note .sg-full-writing .draw-status{margin:2px 0!important}
+.fullscreen-content .note .sg-full-sidebar .photo-gallery{grid-template-columns:repeat(auto-fill,minmax(62px,76px))}
+.fullscreen-content .note .sg-full-sidebar .photo-item img{height:62px}
+.fullscreen-content .note .sg-full-sidebar .photo-area{margin:3px 0}
+.fullscreen-content .note .sg-full-sidebar .rank-tools,.fullscreen-content .note .sg-full-sidebar .style-tools,.fullscreen-content .note .sg-full-sidebar .item-row{margin:2px 0}
+.fullscreen-content .note .sg-full-sidebar .rank-tools button,.fullscreen-content .note .sg-full-sidebar .style-tools button{padding:5px 7px}
+@media(max-width:650px){.fullscreen-content .note .sg-full-workspace{grid-template-columns:1fr;gap:6px}.fullscreen-content .note .sg-full-sidebar{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}.fullscreen-content .note .sg-full-sidebar .photo-area{width:100%}.fullscreen-content .note .sg-full-writing .drawing{height:clamp(240px,43dvh,480px)!important}}
 </style></head><body>
-<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.5.3 · 입력화면 간격·편집도구 개선 · 전체화면 사진 첨부 유지 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
+<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.5.4 · 필기장 첫 화면 배치 · 입력화면 간격·편집도구 개선 · 전체화면 사진 첨부 유지 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
 <main class="wrap"><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><button class="secondary" id="arrange">▦ 겹침 없이 정렬</button><button class="secondary" id="sortTitle">🔢 제목 앞 번호순</button><button class="secondary" id="originalView">↩ 원래대로 보기</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div id="searchResults" class="search-results" hidden></div><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
 <dialog id="photoPreview" class="photo-preview"><div class="photo-view-controls"><button type="button" id="photoClose">✕ 닫기</button><button type="button" id="photoZoomOut">－ 축소</button><output id="photoZoomValue">100%</output><button type="button" id="photoZoomIn">＋ 확대</button><button type="button" id="photoZoomReset">원래 크기</button></div><div id="photoViewStage" class="photo-view-stage"><img id="photoPreviewImg" alt="첨부 사진 확대 및 이동"></div></dialog><dialog id="noteFullscreen"><div class="fullscreen-bar"><strong>🗒️ 개별 포스트잇 전체화면 · 편집 중</strong><button type="button" id="noteFullscreenClose">✓ 저장하고 나가기</button></div><div class="fullscreen-content" id="fullscreenContent"><div class="fullscreen-edit-tools" id="fullscreenEditTools"><span class="edit-label">✏️ 빠른 편집</span><button type="button" class="secondary" id="editCopy">복사</button><button type="button" class="secondary" id="editPaste">붙여넣기</button><button type="button" class="secondary" id="editUndo">↶ 필기 되돌리기</button><button type="button" class="secondary" id="editTitle">제목 이동</button><button type="button" class="secondary" id="editBody">본문 이동</button></div></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
 <script>
@@ -279,40 +293,65 @@ function bringFront(card,n){
 
  // Fullscreen moves the same live card rather than cloning it, preserving all event handlers and edits.
  let fullscreenOrigin=null;
- function openNoteFullscreen(card,n){
-  if(isLocked(n))return;
-  const dialog=$('noteFullscreen');if(dialog.open)return;
-  fullscreenOrigin={parent:card.parentNode,next:card.nextSibling,card,n};
-  // Put category and the three main editing fields at the very top of fullscreen.
+   function moveForFullscreen(node,target){
+   if(!node)return;
+   const marker=document.createComment('fullscreen original position');
+   node.parentNode.insertBefore(marker,node);
+   target.append(node);
+   fullscreenOrigin.moved.push({node,marker});
+  }
+  function openNoteFullscreen(card,n){
+   if(isLocked(n))return;
+   const dialog=$('noteFullscreen');if(dialog.open)return;
+   fullscreenOrigin={parent:card.parentNode,next:card.nextSibling,card,n,moved:[]};
    const category=card.querySelector('.item-row');
    const labels=card.querySelectorAll('.sg-field-label');
    const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
    const phrase=card.querySelector('.phrase-tools');
-   if(category){category.classList.add('sg-compact-category');card.insertBefore(category,card.firstChild)}
+   if(category){category.classList.add('sg-compact-category');moveForFullscreen(category,card)}
    if(labels.length>=2&&title&&body&&phrase){
     const grid=el('div','sg-compact-grid');
     for(const [label,control] of [[labels[0],title],[labels[1],body]]){
-     const field=el('div','sg-compact-field');field.append(label,control);grid.append(field);
+     const field=el('div','sg-compact-field');grid.append(field);
+     moveForFullscreen(label,field);moveForFullscreen(control,field);
     }
-    const phraseField=el('div','sg-compact-field');phraseField.append(el('div','sg-field-label','⚡ 빠른 문구'),phrase);grid.append(phraseField);
-    if(category)category.after(grid);else card.prepend(grid);
+    const phraseField=el('div','sg-compact-field');phraseField.append(el('div','sg-field-label','⚡ 빠른 문구'));
+    moveForFullscreen(phrase,phraseField);grid.append(phraseField);
+    card.insertBefore(grid,card.firstChild);fullscreenOrigin.grid=grid;
+   }
+   const workspace=el('div','sg-full-workspace');
+   const sidebar=el('div','sg-full-sidebar'),writing=el('div','sg-full-writing');
+   workspace.append(sidebar,writing);
+   const grid=fullscreenOrigin.grid;
+   if(grid)grid.after(workspace);else card.prepend(workspace);
+   fullscreenOrigin.workspace=workspace;
+   // Reuse original controls and canvas; no copies, no stroke-data conversion.
+   for(const selector of ['.rank-tools','.item-row','.style-tools','.photo-area']){
+    for(const node of [...card.querySelectorAll(':scope > '+selector)])moveForFullscreen(node,sidebar);
+   }
+   for(const selector of ['.drawing-tools','canvas.drawing','.draw-status']){
+    const node=card.querySelector(':scope > '+selector);if(node)moveForFullscreen(node,writing);
    }
    $('fullscreenContent').append(card);
-   $('fullscreenContent').scrollTop=0;
    dialog.showModal();
-  requestAnimationFrame(()=>{const canvas=card.querySelector('canvas.drawing');if(canvas)redraw(canvas,n)});
- }
- function closeNoteFullscreen(shouldArrange=false){
-  const dialog=$('noteFullscreen');if(!fullscreenOrigin){if(dialog.open)dialog.close();return}
-  const {parent,next,card,n}=fullscreenOrigin;
-  const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
-  if(title)n.title=title.value.slice(0,100);if(body)n.body=body.innerText;
-  if(next&&next.parentNode===parent)parent.insertBefore(card,next);else parent.append(card);
-  fullscreenOrigin=null;if(dialog.open)dialog.close();
-  clearTimeout(saveTimer);save();render();
+   $('fullscreenContent').scrollTop=0;
+   requestAnimationFrame(()=>{const canvas=card.querySelector('canvas.drawing');if(canvas)redraw(canvas,n)});
+  }
+  function closeNoteFullscreen(shouldArrange=false){
+   const dialog=$('noteFullscreen');if(!fullscreenOrigin){if(dialog.open)dialog.close();return}
+   const {parent,next,card,n,moved,grid,workspace}=fullscreenOrigin;
+   const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
+   if(title)n.title=title.value.slice(0,100);if(body)n.body=body.innerText;
+   // Restore original node order before returning to the board.
+   for(const {node,marker} of moved){marker.parentNode.insertBefore(node,marker);marker.remove()}
+   if(grid)grid.remove();if(workspace)workspace.remove();
+   const category=card.querySelector('.item-row');if(category)category.classList.remove('sg-compact-category');
+   if(next&&next.parentNode===parent)parent.insertBefore(card,next);else parent.append(card);
+   fullscreenOrigin=null;if(dialog.open)dialog.close();
+   clearTimeout(saveTimer);save();render();
    if(shouldArrange)requestAnimationFrame(()=>arrangeNotes(true,true));
- }
-  // Quick edit tools operate on the currently open note without re-rendering it.
+  }
+// Quick edit tools operate on the currently open note without re-rendering it.
   $('editCopy').onclick=async()=>{if(!fullscreenOrigin)return;const n=fullscreenOrigin.n;const card=fullscreenOrigin.card;const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');const value=[title?title.value:n.title,body?body.innerText:n.body].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);alert('제목과 본문을 복사했어요.')}catch(e){prompt('복사할 텍스트',value)}};
   $('editPaste').onclick=async()=>{if(!fullscreenOrigin)return;const card=fullscreenOrigin.card,n=fullscreenOrigin.n,body=card.querySelector('.note-body');if(!body)return;try{const value=await navigator.clipboard.readText();if(!value){alert('붙여넣을 텍스트가 없어요.');return}const existing=body.innerText;body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}catch(e){const value=prompt('붙여넣을 텍스트를 입력해 주세요');if(value===null)return;const existing=body.innerText;body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}};
   $('editUndo').onclick=()=>{if(!fullscreenOrigin)return;const {card,n}=fullscreenOrigin;const canvas=card.querySelector('canvas.drawing');if(canvas)undoStrokes(n,canvas)};
@@ -352,7 +391,7 @@ function bringFront(card,n){
  photoStage.addEventListener('pointerup',()=>mouseDrag=null);
  photoStage.addEventListener('pointercancel',()=>mouseDrag=null);
  photoStage.addEventListener('wheel',e=>{e.preventDefault();changePhotoZoom(photoScale+(e.deltaY<0?.15:-.15))},{passive:false});
- function render(){if($('noteFullscreen').open&&fullscreenOrigin){const c=fullscreenOrigin.card;const t=c.querySelector('.title-input'),b=c.querySelector('.note-body');if(t)fullscreenOrigin.n.title=t.value.slice(0,100);if(b)fullscreenOrigin.n.body=b.innerText;const {parent,next}=fullscreenOrigin;if(next&&next.parentNode===parent)parent.insertBefore(c,next);else parent.append(c);fullscreenOrigin=null;$('noteFullscreen').close();save()}syncVisibleEdits();const board=$('board');board.replaceChildren();board.style.zoom=String(boardZoom);board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'분류·상태 선택 시 해당 포스트잇만 헤쳐 모여 · 원래대로 보기로 복귀':'손가락 필기 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
+ function render(){if($('noteFullscreen').open&&fullscreenOrigin){const c=fullscreenOrigin.card;const t=c.querySelector('.title-input'),b=c.querySelector('.note-body');if(t)fullscreenOrigin.n.title=t.value.slice(0,100);if(b)fullscreenOrigin.n.body=b.innerText;const {parent,next,moved,grid,workspace}=fullscreenOrigin;for(const {node,marker} of moved){marker.parentNode.insertBefore(node,marker);marker.remove()}if(grid)grid.remove();if(workspace)workspace.remove();c.querySelector('.item-row')?.classList.remove('sg-compact-category');if(next&&next.parentNode===parent)parent.insertBefore(c,next);else parent.append(c);fullscreenOrigin=null;$('noteFullscreen').close();save()}syncVisibleEdits();const board=$('board');board.replaceChildren();board.style.zoom=String(boardZoom);board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'분류·상태 선택 시 해당 포스트잇만 헤쳐 모여 · 원래대로 보기로 복귀':'손가락 필기 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
 let handle=el('div','drag-handle','⠿ 이동 / 순서 변경');card.append(handle);
 if(isLocked(n)){
  card.classList.add('private-locked');
