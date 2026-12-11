@@ -25,6 +25,8 @@
 /* v1.4.0 */
 .search-results{border:1px solid #d5d7dd;background:#fff;border-radius:10px;padding:10px;margin:10px 0;max-height:220px;overflow:auto}.search-results button{display:block;width:100%;text-align:left;background:#f0f3f8;color:#263b56;margin:5px 0;padding:10px}.note .item-row{display:flex;gap:5px;align-items:center;margin:4px 0 8px}.note .item-row select{flex:1;min-width:0;padding:6px;font-size:12px}.note .item-row button{padding:6px 8px;font-size:12px}.note .drawing-tools .eraser-active{background:#d68a26!important;color:#111}.board.desk{overflow:visible}.board-viewport{overflow:auto}.note{scroll-margin:80px}
 .note.private-locked{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.private-placeholder{white-space:pre-line;padding:20px 8px;font-weight:700;line-height:1.8}
+/* v1.4.6: iPhone finger / iPad pinch guard / command header */
+.command-header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px;font-weight:800}.command-header span{padding:5px 9px;border-radius:9px;background:#fff9e4}.command-stars{color:#b77b10;display:inline-block;animation:sgTwinkle 2.8s ease-in-out infinite alternate}@keyframes sgTwinkle{to{filter:brightness(1.5);text-shadow:0 0 9px #ffc83d}}@media(prefers-reduced-motion:reduce){.command-stars{animation:none}}
 /* v1.4.5 rank and speech controls */
 .note .rank-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}
 .note .rank-tools select{font-size:12px;padding:6px;max-width:145px}
@@ -32,10 +34,11 @@
 .note .voice-btn{font-size:12px;padding:6px 9px;background:#315f77}
 .note .voice-btn.listening{background:#b52f46;animation:voicePulse 1s infinite alternate}
 @keyframes voicePulse{from{opacity:1}to{opacity:.55}}
+.photo-area{margin:10px 0}.photo-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.photo-count{font-size:12px;color:#4d5660}.photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px;margin-top:8px}.photo-item{display:flex;flex-direction:column;gap:4px}.photo-item img{width:100%;height:105px;object-fit:cover;border-radius:8px;border:1px solid #aaa;cursor:zoom-in}.photo-item button{font-size:12px;padding:5px}.photo-preview{width:min(96vw,960px);max-height:92vh}.photo-preview img{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:10px auto}
 </style></head><body>
-<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.4.5 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
+<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.4.7 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
 <main class="wrap"><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><button class="secondary" id="arrange">▦ 겹침 없이 정렬</button><button class="secondary" id="sortTitle">🔢 제목 앞 번호순</button><button class="secondary" id="originalView">↩ 원래대로 보기</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div id="searchResults" class="search-results" hidden></div><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
-<dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
+<dialog id="photoPreview" class="photo-preview"><button type="button" onclick="document.getElementById('photoPreview').close()">닫기 ✕</button><img id="photoPreviewImg" alt="첨부 사진 확대"></dialog><dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
 <script>
 (()=>{'use strict';
 const SECURITY_KEY='sanggeun_postit_private_pin_v1';let unlockedPrivate=new Set();
@@ -58,12 +61,50 @@ function saveCategories(){try{localStorage.setItem(CATEGORIES_KEY,JSON.stringify
  function savePhrases(){try{localStorage.setItem(PHRASES_KEY,JSON.stringify(phrases))}catch(e){alert('문구 저장에 실패했습니다.')}}
 const textColors=[['auto','기본색'],['#171717','검정'],['#174b9b','파랑'],['#a61d32','빨강'],['#186b43','초록'],['#76319b','보라'],['#99401c','갈색']];
 function validTextColor(v){return textColors.some(c=>c[0]===v)?v:'auto'}
-function clean(x){return {id:String(x.id||uid()),title:String(x.title||'' ).slice(0,100),body:String(x.body||''),category:typeof x.category==='string'&&x.category.trim()?x.category.trim():'개선 아이디어',color:colors.includes(x.color)?x.color:'yellow',app:String(x.app||'').slice(0,80),pinned:!!x.pinned,private:!!x.private,rank:RANKS.some(r=>r[0]===x.rank)?x.rank:'',due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',done:!!x.done,created:String(x.created||new Date().toISOString()),order:Number.isFinite(+x.order)?+x.order:0,z:Number.isFinite(+x.z)?Math.max(0,Math.floor(+x.z)):0,titleColor:validTextColor(x.titleColor),bodyColor:validTextColor(x.bodyColor),titleItalic:x.titleItalic!==false,bodyItalic:!!x.bodyItalic,x:Number.isFinite(+x.x)?+x.x:null,y:Number.isFinite(+x.y)?+x.y:null,strokes:Array.isArray(x.strokes)?x.strokes.filter(s=>s&&Array.isArray(s.points)).slice(0,5000).map(s=>({color:String(s.color||'#263b56'),width:Number(s.width)||2.5,points:s.points.filter(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(+p[0])&&Number.isFinite(+p[1])).slice(0,30000)})):[]}}
+function clean(x){return {id:String(x.id||uid()),title:String(x.title||'' ).slice(0,100),body:String(x.body||''),category:typeof x.category==='string'&&x.category.trim()?x.category.trim():'개선 아이디어',color:colors.includes(x.color)?x.color:'yellow',app:String(x.app||'').slice(0,80),pinned:!!x.pinned,private:!!x.private,rank:RANKS.some(r=>r[0]===x.rank)?x.rank:'',due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',done:!!x.done,created:String(x.created||new Date().toISOString()),order:Number.isFinite(+x.order)?+x.order:0,z:Number.isFinite(+x.z)?Math.max(0,Math.floor(+x.z)):0,titleColor:validTextColor(x.titleColor),bodyColor:validTextColor(x.bodyColor),titleItalic:x.titleItalic!==false,bodyItalic:!!x.bodyItalic,x:Number.isFinite(+x.x)?+x.x:null,y:Number.isFinite(+x.y)?+x.y:null,photos:Array.isArray(x.photos)?x.photos.filter(p=>p&&typeof p.data==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(p.data)).slice(0,5).map(p=>({name:String(p.name||'사진').slice(0,100),data:p.data})):[],strokes:Array.isArray(x.strokes)?x.strokes.filter(s=>s&&Array.isArray(s.points)).slice(0,5000).map(s=>({color:String(s.color||'#263b56'),width:Number(s.width)||2.5,points:s.points.filter(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(+p[0])&&Number.isFinite(+p[1])).slice(0,30000)})):[]}}
 try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');notes=Array.isArray(raw)?raw.filter(x=>x&&typeof x==='object').map(clean):[]}catch(e){alert('기존 저장 데이터 읽기에 문제가 있습니다. 기존 백업을 보관하세요.')}
 try{const savedLayout=localStorage.getItem(LAYOUT);desk=savedLayout===null?true:savedLayout==='desk'}catch(e){desk=true}
  highestZ=notes.reduce((max,n)=>Math.max(max,n.z||0),0);for(const n of notes){if(!categories.includes(n.category))categories.push(n.category)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(notes));return true}catch(e){alert('저장 공간 부족 또는 저장 오류! 기존 데이터를 백업해 주세요.');return false}}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,350)}
+// 사진은 기기 안에서 압축 후 포스트잇 데이터에 포함됩니다. 백업 JSON에도 함께 보관됩니다.
+async function photoToData(file){
+ if(!file.type.startsWith('image/'))throw Error('사진 파일만 첨부할 수 있습니다.');
+ if(file.size>25*1024*1024)throw Error('25MB 이하의 사진을 선택해 주세요.');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const max=1100,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  return {name:file.name.slice(0,100),data:canvas.toDataURL('image/jpeg',0.72)};
+ }finally{URL.revokeObjectURL(url)}
+}
+async function addNotePhotos(n,files){
+ const selected=Array.from(files||[]);if(!selected.length)return;
+ if((n.photos||[]).length+selected.length>5){alert('사진은 포스트잇당 최대 5장까지 첨부할 수 있습니다.');return}
+ const original=(n.photos||[]).slice();
+ try{
+  const added=[];for(const f of selected)added.push(await photoToData(f));
+  n.photos=original.concat(added);
+  if(!save()){n.photos=original;return}
+  render();
+ }catch(err){n.photos=original;alert('사진 첨부 실패: '+err.message)}
+}
+function photoArea(n){
+ const area=el('div','photo-area');
+ const controls=el('div','photo-controls');const pick=el('input');pick.type='file';pick.accept='image/*';pick.multiple=true;pick.hidden=true;
+ pick.addEventListener('change',async()=>{await addNotePhotos(n,pick.files);pick.value=''});
+ controls.append(btn('📷 사진 첨부',()=>pick.click()),el('span','photo-count',`사진 ${(n.photos||[]).length}/5장`),pick);area.append(controls);
+ const gallery=el('div','photo-gallery');
+ (n.photos||[]).forEach((photo,i)=>{
+  const item=el('div','photo-item');const img=el('img');img.src=photo.data;img.alt=photo.name||`첨부 사진 ${i+1}`;img.loading='lazy';
+  img.addEventListener('click',()=>{const w=window.open('','_blank');if(w){w.document.title='첨부 사진';const image=w.document.createElement('img');image.src=photo.data;image.style.cssText='max-width:100%;height:auto';w.document.body.append(image)}else{const preview=$('photoPreview');$('photoPreviewImg').src=photo.data;preview.showModal()}});
+  const remove=btn('✕ 삭제',()=>{if(!confirm('이 사진을 삭제할까요?'))return;const old=n.photos.slice();n.photos.splice(i,1);if(!save()){n.photos=old;return}render()});remove.classList.add('secondary');
+  item.append(img,remove);gallery.append(item);
+ });area.append(gallery);return area;
+}
+
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 function initials(t){return (String(t).match(/[가-힣]/g)||[]).map(ch=>{const v=ch.charCodeAt(0)-44032;return 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(v/588)]}).join('')}
 function pinStored(){try{return localStorage.getItem(SECURITY_KEY)}catch(_){return null}}
@@ -122,9 +163,9 @@ function setupDrawing(canvas,n){
  function finish(id,kind){if(!drawing||activeId!==id||source!==kind)return;drawing=null;activeId=null;source=null;clearTimeout(saveTimer);save();mark('✓ 손글씨 저장됨')}
  // iOS Safari can deliver touch events without usable pointer events. Touch is the primary finger path.
  canvas.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;lastTouchAt=Date.now();e.preventDefault();const t=e.changedTouches[0];begin(t.clientX,t.clientY,t.identifier,'touch')},{passive:false});
- canvas.addEventListener('touchmove',e=>{lastTouchAt=Date.now();e.preventDefault();for(const t of e.changedTouches)move(t.clientX,t.clientY,t.identifier,'touch')},{passive:false});
+ canvas.addEventListener('touchmove',e=>{if(e.touches.length>1){if(drawing&&source==='touch')finish(activeId,'touch');return}lastTouchAt=Date.now();e.preventDefault();for(const t of e.changedTouches)move(t.clientX,t.clientY,t.identifier,'touch')},{passive:false});
  for(const eventName of ['touchend','touchcancel'])canvas.addEventListener(eventName,e=>{e.preventDefault();for(const t of e.changedTouches)finish(t.identifier,'touch')},{passive:false});
- canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||Date.now()-lastTouchAt<500)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();begin(e.clientX,e.clientY,e.pointerId,'pointer');try{canvas.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||(e.pointerType==='mouse'&&Date.now()-lastTouchAt<500))return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();begin(e.clientX,e.clientY,e.pointerId,'pointer');try{canvas.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});
  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(source==='pointer'){e.preventDefault();move(e.clientX,e.clientY,e.pointerId,'pointer')}},{passive:false});
  for(const eventName of ['pointerup','pointercancel'])canvas.addEventListener(eventName,e=>{if(e.pointerType!=='touch')finish(e.pointerId,'pointer')},{passive:false});
  canvas.addEventListener('lostpointercapture',()=>{if(source==='pointer')finish(activeId,'pointer')});
@@ -182,7 +223,7 @@ let title=el('input','title-input');title.value=n.title;title.placeholder='제�
  rankSelect.value=n.rank||'';const rankBadge=el('span','rank-insignia');
  const updateRankBadge=()=>{const r=RANKS.find(r=>r[0]===n.rank)||RANKS[0];rankBadge.textContent=r[2]?`${r[2]} ${r[1]}`:'';rankBadge.hidden=!r[2]};
  rankSelect.onchange=()=>{n.rank=rankSelect.value;updateRankBadge();scheduleSave()};updateRankBadge();
- rankRow.append(rankSelect,rankBadge);
+ rankRow.append(rankBadge,rankSelect);
  function voiceButton(target,kind){const b=btn('🎤 '+kind+' 음성',()=>{
    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(!SpeechRecognition){alert('이 브라우저에서는 앱 내 음성 인식이 지원되지 않습니다. 입력칸을 누르고 아이폰·아이패드 키보드의 🎤 받아쓰기를 사용해 주세요.');target.focus();return}
@@ -190,10 +231,10 @@ let title=el('input','title-input');title.value=n.title;title.placeholder='제�
    const rec=new SpeechRecognition();window.__sgVoiceRecognition=rec;rec.lang='ko-KR';rec.interimResults=false;rec.continuous=false;
    b.classList.add('listening');b.textContent='🔴 듣는 중 · 중지';
    rec.onresult=e=>{const heard=Array.from(e.results).map(x=>x[0].transcript).join(' ').trim();if(!heard)return;
-     if(kind==='제목'){n.title=(n.title?n.title+' ':'')+heard;n.title=n.title.slice(0,100);target.value=n.title}
-     else{n.body=(n.body?n.body+'\n':'')+heard;target.textContent=n.body}
+     if(kind==='제목'){n.title=(target.value?target.value+' ':'')+heard;n.title=n.title.slice(0,100);target.value=n.title}
+     else{const current=target.innerText.trim();n.body=(current?current+'\n':'')+heard;target.textContent=n.body}
      scheduleSave()};
-   rec.onerror=e=>{if(e.error!=='aborted')alert('음성 인식 오류: '+e.error+'\n마이크 권한과 인터넷 연결을 확인해 주세요.')};
+   rec.onerror=e=>{if(e.error!=='aborted')alert('음성 인식 오류: '+e.error+'\n마이크 권한 및 브라우저 지원 여부를 확인해 주세요.')};
    rec.onend=()=>{b.classList.remove('listening');b.textContent='🎤 '+kind+' 음성';if(window.__sgVoiceRecognition===rec)window.__sgVoiceRecognition=null};
    try{rec.start()}catch(e){b.classList.remove('listening');b.textContent='🎤 '+kind+' 음성';alert('음성 인식을 시작할 수 없습니다: '+e.message)}
  });b.classList.add('voice-btn');return b}
@@ -205,6 +246,7 @@ applyTextStyles();
 function makeStyleRow(kind){const isTitle=kind==='title',row=el('div','style-tools');row.append(el('span','tool-label',isTitle?'제목':'본문'));const sel=el('select');sel.setAttribute('aria-label',(isTitle?'제목':'본문')+' 글자 색상');textColors.forEach(([value,label])=>{const o=el('option','',label);o.value=value;sel.append(o)});sel.value=isTitle?n.titleColor:n.bodyColor;sel.onchange=()=>{if(isTitle)n.titleColor=sel.value;else n.bodyColor=sel.value;applyTextStyles();scheduleSave()};const italic=btn('기울임',()=>{if(isTitle)n.titleItalic=!n.titleItalic;else n.bodyItalic=!n.bodyItalic;italic.classList.toggle('active',isTitle?n.titleItalic:n.bodyItalic);italic.setAttribute('aria-pressed',String(isTitle?n.titleItalic:n.bodyItalic));applyTextStyles();scheduleSave()});italic.classList.toggle('active',isTitle?n.titleItalic:n.bodyItalic);italic.setAttribute('aria-pressed',String(isTitle?n.titleItalic:n.bodyItalic));row.append(sel,italic);return row}
 card.append(makeStyleRow('title'),makeStyleRow('body'));
 const phraseRow=el('div','phrase-tools');phraseRow.append(el('span','tool-label','빠른 문구'));const phraseSelect=el('select');phraseSelect.setAttribute('aria-label','자주 쓰는 문구 선택');function fillPhrases(){phraseSelect.replaceChildren();const placeholder=el('option','','문구 선택');placeholder.value='';phraseSelect.append(placeholder);phrases.forEach(p=>{const o=el('option','',p);o.value=p;phraseSelect.append(o)})}fillPhrases();phraseSelect.onchange=()=>{if(!phraseSelect.value)return;const v=phraseSelect.value;n.body=n.body? n.body+(n.body.endsWith('\n')?'':'\n')+v:v;body.textContent=n.body;phraseSelect.value='';scheduleSave()};phraseRow.append(phraseSelect,btn('＋ 문구',()=>{const v=prompt('자주 쓰는 문구 추가 (최대 40자)');if(v===null)return;const t=v.trim().slice(0,40);if(!t)return;if(!phrases.includes(t)){phrases.push(t);savePhrases()}fillPhrases();phraseSelect.value=t}),btn('문구 삭제',()=>{const v=phraseSelect.value;if(!v){alert('삭제할 문구를 먼저 선택해 주세요.');return}if(!confirm('문구 목록에서 삭제할까요?'))return;phrases=phrases.filter(x=>x!==v);savePhrases();fillPhrases()}));card.append(phraseRow);
+card.append(photoArea(n));
 let tools=el('div','drawing-tools');let ink=el('select');ink.setAttribute('aria-label','펜 색상');[['#263b56','파랑 펜'],['#171717','검정 펜'],['#d53b49','빨강 펜'],['#24834a','초록 펜']].forEach(([v,t])=>{let o=el('option','',t);o.value=v;ink.append(o)});let width=el('select');width.setAttribute('aria-label','펜 굵기');[[0.4,'0.4 매우 얇게'],[0.7,'0.7'],[1,'1.0 얇게'],[1.5,'1.5'],[2,'2.0'],[3.5,'3.5 보통'],[6,'6.0 굵게']].forEach(([v,t])=>{let o=el('option','',t);o.value=v;width.append(o)});let canvas=el('canvas','drawing');width.value=String(defaultPenWidth);canvas.dataset.ink=ink.value;canvas.dataset.width=width.value;ink.onchange=()=>canvas.dataset.ink=ink.value;width.onchange=()=>{canvas.dataset.width=width.value;defaultPenWidth=Number(width.value);try{localStorage.setItem(PEN_KEY,width.value)}catch(_){}};let erase=btn('🧽 지우개',()=>{canvas.dataset.tool=canvas.dataset.tool==='eraser'?'pen':'eraser';erase.textContent=canvas.dataset.tool==='eraser'?'✏️ 펜으로':'🧽 지우개';erase.classList.toggle('eraser-active',canvas.dataset.tool==='eraser')});canvas.dataset.tool='pen';tools.append(ink,width,erase,btn('↶ 되돌리기',()=>undoStrokes(n,canvas)),btn('전체 지우기',()=>{if(confirm('이 포스트잇의 손글씨를 모두 지울까요? 되돌리기가 가능합니다.')){rememberStrokes(n);n.strokes=[];redraw(canvas,n);scheduleSave()}}));card.append(tools,canvas);let drawStatus=el('div','draw-status','☝️ 아래 점선 영역을 손가락으로 그려 보세요');drawStatus.style.cssText='font-size:12px;color:#34475b;margin:4px 0 8px';card.append(drawStatus);setupDrawing(canvas,n);
 let actions=el('div','actions');if(desk)actions.append(btn('⬆ 맨 앞으로',()=>focusNote(card,n)));actions.append(btn(n.private?'🔓 공개로 전환':'🔒 비공개',()=>togglePrivate(n)),btn(n.private?'🔒 다시 잠금':'🔐 보안 설정',()=>{if(n.private){syncVisibleEdits();unlockedPrivate.delete(n.id);render()}else $('securitySetup').click()}));actions.append(btn('📤 스마트메모로 보내기',()=>exportToSmartMemo(n)));actions.append(btn('🎨 색상',()=>{n.color=colors[(colors.indexOf(n.color)+1)%colors.length];save();render()}),btn(n.pinned?'📌 고정 해제':'📌 고정',()=>{n.pinned=!n.pinned;save();render()}),btn(n.done?'↩ 완료 취소':'✓ 완료',()=>{n.done=!n.done;save();render()},false),btn('복사',async()=>{let text=[n.title,n.body].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(text);alert('입력된 텍스트를 복사했습니다. 손글씨는 이미지로 보존됩니다.')}catch(e){prompt('복사할 텍스트',text)}}),btn('상세 설정',()=>openEditor(n)),btn('삭제',()=>{if(confirm('이 포스트잇을 삭제할까요?')){notes=notes.filter(x=>x.id!==n.id);save();render()}}));card.append(actions);let createdAt=el('div','created-at','📅 작성 '+formatCreatedAt(n.created));createdAt.title='포스트잇 최초 작성 날짜와 시간';card.append(createdAt);
 if(desk){let col=Math.max(1,Math.floor((board.clientWidth-24)/260));let x=n.x===null?(i%col)*260+12:n.x,y=n.y===null?Math.floor(i/col)*520+12:n.y;card.style.left=Math.min(Math.max(0,x),Math.max(0,board.clientWidth-Math.min(245,board.clientWidth-20)))+'px';card.style.top=Math.max(0,y)+'px'}
@@ -283,7 +325,7 @@ function exportToSmartMemo(n){
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='postit_to_smartmemo_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-  alert('중간 파일을 저장했습니다. 스마트메모의 「포스트잇 가져오기」로 불러오세요. 원본 포스트잇은 그대로 유지됩니다.');
+  alert('스마트메모 전송용 JSON 파일을 저장했습니다. 원본 포스트잇은 그대로 유지됩니다. 스마트메모에서 가져오기 기능을 지원하는지 확인한 후 불러오세요.');
  }catch(e){alert('내보내기 실패: '+e.message)}
 }
 </script></body></html>
