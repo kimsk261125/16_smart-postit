@@ -60,7 +60,7 @@
 .photo-view-stage{height:calc(100% - 58px);overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;background:#222;border-radius:8px;cursor:grab}
 .photo-view-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-select:none;pointer-events:none}
 </style></head><body>
-<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.5.0 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
+<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.5.1 · 전체화면 사진 첨부 유지 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
 <main class="wrap"><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><button class="secondary" id="arrange">▦ 겹침 없이 정렬</button><button class="secondary" id="sortTitle">🔢 제목 앞 번호순</button><button class="secondary" id="originalView">↩ 원래대로 보기</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div id="searchResults" class="search-results" hidden></div><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
 <dialog id="photoPreview" class="photo-preview"><div class="photo-view-controls"><button type="button" id="photoClose">✕ 닫기</button><button type="button" id="photoZoomOut">－ 축소</button><output id="photoZoomValue">100%</output><button type="button" id="photoZoomIn">＋ 확대</button><button type="button" id="photoZoomReset">원래 크기</button></div><div id="photoViewStage" class="photo-view-stage"><img id="photoPreviewImg" alt="첨부 사진 확대 및 이동"></div></dialog><dialog id="noteFullscreen"><div class="fullscreen-bar"><strong>🗒️ 개별 포스트잇 전체화면 · 편집 중</strong><button type="button" id="noteFullscreenClose">✓ 저장하고 나가기</button></div><div class="fullscreen-content" id="fullscreenContent"></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
 <script>
@@ -112,8 +112,18 @@ async function addNotePhotos(n,files){
   const added=[];for(const f of selected)added.push(await photoToData(f));
   n.photos=original.concat(added);
   if(!save()){n.photos=original;return}
-  render();
+  refreshPhotoArea(n);
  }catch(err){n.photos=original;alert('사진 첨부 실패: '+err.message)}
+}
+// 사진만 갱신합니다. 전체화면에서 보드 전체를 다시 그리면 모달이 닫히므로 금지.
+function refreshPhotoArea(n){
+ const full=typeof fullscreenOrigin!=='undefined'&&fullscreenOrigin&&$('noteFullscreen').open&&fullscreenOrigin.n.id===n.id;
+ if(full){
+  const card=fullscreenOrigin.card,old=card.querySelector('.photo-area');
+  if(old)old.replaceWith(photoArea(n));
+  return;
+ }
+ render();
 }
 function photoArea(n){
  const area=el('div','photo-area');
@@ -124,7 +134,7 @@ function photoArea(n){
  (n.photos||[]).forEach((photo,i)=>{
   const item=el('div','photo-item');const img=el('img');img.src=photo.data;img.alt=photo.name||`첨부 사진 ${i+1}`;img.loading='lazy';
   img.addEventListener('click',()=>openPhotoPreview(photo.data));
-  const remove=btn('✕ 삭제',()=>{if(!confirm('이 사진을 삭제할까요?'))return;const old=n.photos.slice();n.photos.splice(i,1);if(!save()){n.photos=old;return}render()});remove.classList.add('secondary');
+  const remove=btn('✕ 삭제',()=>{if(!confirm('이 사진을 삭제할까요?'))return;const old=n.photos.slice();n.photos.splice(i,1);if(!save()){n.photos=old;return}refreshPhotoArea(n)});remove.classList.add('secondary');
   item.append(img,remove);gallery.append(item);
  });area.append(gallery);return area;
 }
