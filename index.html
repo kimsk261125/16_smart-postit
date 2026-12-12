@@ -117,10 +117,96 @@
 .sg-ink-preview{display:inline-block;width:17px;height:17px;border:1px solid #999;border-radius:50%;vertical-align:middle}
 /* v1.5.5 independent 13-step space command: existing note data untouched */
 .sg-note-space-rank{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;padding:7px;border:1px solid #d9bc77;border-radius:8px;background:#fff9e6}.sg-note-space-rank label{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}.sg-note-space-rank select{max-width:150px}.sg-note-space-rank input{max-width:135px;font-size:12px}.sg-note-current-rank{font-size:12px;color:#5a3a09}.sg-rank-panel{margin:10px 0;padding:12px;border-radius:14px;background:linear-gradient(125deg,#111c39,#354d88);color:white;box-shadow:0 5px 18px #0002}.sg-rank-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sg-rank-head strong{font-size:16px}.sg-rank-avatar{display:flex;align-items:center;gap:15px;margin:10px 0}.sg-rank-person{font-size:45px;position:relative;display:inline-block;transform-origin:bottom center}.sg-rank-person.sg-salute{animation:sgSalute 1.5s ease-in-out}.sg-rank-wand{font-size:27px;display:inline-block;transform-origin:bottom left}.sg-rank-wand.sg-wave{animation:sgWave 1.6s ease-in-out}.sg-rank-meta{font-size:13px;line-height:1.8}.sg-rank-panel button{background:#fff;color:#17274a;padding:7px 10px;font-size:12px}.sg-rank-panel input[type=date]{padding:6px;color:#18213b;max-width:165px}.sg-rank-panel label{display:inline-flex;align-items:center;gap:5px;color:white;font-size:12px}.sg-rank-festival{animation:sgFestival 2.3s ease-in-out}.sg-rank-sparks{font-size:23px;letter-spacing:8px;min-height:28px}.sg-rank-progress{height:7px;background:#ffffff40;border-radius:20px;overflow:hidden;margin:7px 0}.sg-rank-progress>span{display:block;height:100%;background:linear-gradient(90deg,#f6d27b,#fff,#a9c9ff);border-radius:20px;transition:width .5s}@keyframes sgWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-35deg)}60%{transform:rotate(35deg)}}@keyframes sgSalute{0%,100%{transform:scale(1)}45%{transform:scale(1.13) translateY(-5px)}}@keyframes sgFestival{0%,100%{filter:brightness(1)}45%{filter:brightness(1.8);box-shadow:0 0 32px #ffd86a}}@media(prefers-reduced-motion:reduce){.sg-rank-person.sg-salute,.sg-rank-wand.sg-wave,.sg-rank-festival{animation:none}}
+
+/* v1.5.8: home chrome and scroll content are separate; notes cannot cover input. */
+html,body{margin:0;min-width:0;overflow:hidden}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#sgHomeHeader{position:relative;top:auto;padding:8px 0;background:#fff5c9;z-index:2;isolation:isolate}
+.sg-home-line{display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(115px,1fr);gap:clamp(4px,1vw,10px);align-items:center}
+.sg-home-title{display:flex;align-items:center;gap:clamp(4px,1vw,9px);min-width:0}
+.sg-home-title h1{margin:0;font-size:clamp(16px,2.25vw,22px);line-height:1.15;overflow-wrap:normal;word-break:keep-all}
+.sg-home-title h1 small{font-size:.66em;white-space:nowrap}
+#sgVersionToggle{font-size:12px;padding:5px 7px;white-space:nowrap;flex:none;background:#fbebae}
+#sgHomeHeader #add{font-size:clamp(12px,1.7vw,15px);padding:8px 9px;white-space:nowrap;min-height:38px}
+#sgSearchBox{display:flex;gap:4px;align-items:center;min-width:0}
+#sgSearchBox #search{font-size:16px;flex:1 1 auto;width:100%;min-width:0;padding:7px 8px;border-radius:8px;-webkit-user-select:text;user-select:text;pointer-events:auto;touch-action:manipulation}
+#sgSearchBox #clearSearch{font-size:13px;padding:8px;flex:none;min-height:36px}
+#sgSearchToggle{display:none;padding:8px;min-height:37px}
+#sgWorkspaceScroll{grid-row:2;display:block;margin:0;min-height:0;min-width:0;overflow:auto;overscroll-behavior-y:contain;position:relative;z-index:0;isolation:isolate;padding-top:9px;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+#sgWorkspaceScroll .board-viewport{height:auto;min-height:min(56dvh,420px);overflow-x:auto;overflow-y:hidden;position:relative;isolation:isolate}
+#sgWorkspaceScroll .board{min-height:0}
+#sgWorkspaceScroll .board.desk{min-height:220px}
+#sgVersionNotes{background:#fff;border:1px solid #e2d9ab;border-radius:9px;margin:0 0 8px;padding:8px 10px;color:#35404a;font-size:13px;max-height:35dvh;overflow:auto}
+#sgVersionNotes p{margin:3px 0}
+.sg-secondary-tools{margin:7px 0;gap:5px}
+.sg-secondary-tools button,.sg-secondary-tools select{padding:5px 7px;font-size:12px}
+#searchResults{max-height:35dvh}
+@media(max-width:640px){
+ .sg-home-line{grid-template-columns:minmax(0,1fr) max-content max-content}
+ .sg-home-title{gap:4px}
+ .sg-home-title h1{font-size:clamp(12px,3.38vw,18px)}
+ #sgVersionToggle{font-size:11px;padding:5px}
+ #sgSearchToggle{display:block}
+ #sgSearchBox{display:none;grid-column:1/-1}
+ .sg-search-open #sgSearchBox{display:flex}
+}
+@media(max-width:359px){
+ #sgHomeHeader>.wrap{padding-inline:6px}
+ #sgHomeHeader #add{padding:6px 5px;font-size:11px}
+ #sgSearchToggle{padding:6px}
+}
+#noteFullscreen[open]{display:flex;flex-direction:column;position:fixed;inset:0;min-width:0}
+#noteFullscreen .fullscreen-bar{flex:0 0 auto;height:auto;min-height:44px;padding:5px 9px;gap:5px}
+#noteFullscreen .fullscreen-bar strong{font-size:clamp(11px,2.7vw,16px);line-height:1.12}
+#noteFullscreen .fullscreen-bar button{padding:6px 7px;font-size:clamp(10px,2.45vw,13px)}
+#noteFullscreen .sg-full-actions{gap:4px}
+#noteFullscreen .fullscreen-bar .sg-danger{background:#ffe6e7;color:#8c1727}
+#noteFullscreen .fullscreen-content{height:auto;min-height:0;flex:1 1 auto;padding:5px max(6px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));overscroll-behavior:contain}
+#noteFullscreen .fullscreen-edit-tools{max-width:none;margin:0;padding:3px 0 5px;gap:4px;flex-wrap:nowrap;overflow-x:auto}
+#noteFullscreen .fullscreen-edit-tools button,#noteFullscreen .edit-label{white-space:nowrap;font-size:11px;padding:4px 6px}
+#noteFullscreen .fullscreen-content .note{width:100%!important;max-width:none!important;min-height:0;padding:5px 7px;margin:0}
+#noteFullscreen .fullscreen-content .note>button{display:none}
+#noteFullscreen .sg-full-page{width:100%;min-width:0}
+#noteFullscreen .sg-full-quick-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px;align-items:start}
+#noteFullscreen .sg-full-field{min-width:0}
+#noteFullscreen .sg-full-field .sg-field-label{margin:2px 0;font-size:11px}
+#noteFullscreen .sg-full-field .title-input{font-size:16px;min-height:33px;margin:0;padding:4px 6px}
+#noteFullscreen .sg-full-field .phrase-tools{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:0 0 2px;gap:4px}
+#noteFullscreen .sg-full-field .phrase-tools .tool-label{display:none}
+#noteFullscreen .sg-full-field .phrase-tools select{flex:0 1 auto;min-width:58px;padding:4px;max-width:110px}
+#noteFullscreen .sg-full-field .phrase-tools button{white-space:nowrap;flex:none;font-size:11px;padding:5px}
+#noteFullscreen .sg-full-setup{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}
+#noteFullscreen .sg-full-setup .sg-note-space-rank{flex:1 1 350px;width:auto;min-width:0;flex-wrap:nowrap;gap:5px;padding:3px 5px;overflow-x:auto;min-height:35px}
+#noteFullscreen .sg-note-space-rank>*{flex:none;white-space:nowrap}
+#noteFullscreen .sg-note-space-rank select{font-size:12px;min-width:0;max-width:124px;padding:4px}
+#noteFullscreen .sg-note-space-rank input[type=date]{min-width:91px;max-width:130px;min-height:25px;padding:3px;font-size:12px}
+#noteFullscreen .sg-note-space-rank button{font-size:11px;padding:5px}
+#noteFullscreen .sg-note-space-rank label{font-size:10px}
+#noteFullscreen .sg-note-current-rank{font-size:11px}
+#noteFullscreen .sg-full-setup .item-row{flex:0 1 auto;gap:4px;margin:0}
+#noteFullscreen .sg-full-setup .item-row select{max-width:130px}
+#noteFullscreen .sg-full-toolbar .drawing-tools{width:100%;margin:2px 0;flex-wrap:nowrap;overflow-x:auto;gap:4px}
+#noteFullscreen .sg-full-toolbar .drawing-tools>*{flex:0 0 auto;white-space:nowrap;padding:5px;font-size:11px}
+#noteFullscreen .sg-full-toggles{display:flex;flex-wrap:wrap;align-items:start;gap:5px;margin:3px 0}
+#noteFullscreen .sg-full-toggles>details[open]{flex:1 0 100%}
+#noteFullscreen .sg-full-body,#noteFullscreen .sg-full-more{min-width:0;border-radius:6px;background:#ffffff66;padding:3px 6px;font-size:12px}
+#noteFullscreen .sg-full-body summary,#noteFullscreen .sg-full-more summary{cursor:pointer;font-weight:700;min-height:23px}
+#noteFullscreen .sg-full-body .note-body{font-size:16px;min-height:53px;max-height:130px;overflow-y:auto;margin:4px 2px}
+#noteFullscreen .sg-full-more-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#noteFullscreen .sg-full-more-tools .photo-area,#noteFullscreen .sg-full-more-tools .actions{width:100%;margin:0}
+#noteFullscreen .sg-full-page .draw-status{margin:2px 0!important;font-size:11px!important}
+#noteFullscreen .sg-full-page .drawing{width:100%;height:clamp(260px,62dvh,780px)!important;flex:none;background:#ffffff85;touch-action:none}
+
 </style></head><body>
-<header><div class="wrap"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><small>v1.5.7 · 버그 수정 · 개별 자동진급·상단 계급장 연동 · 우주군 13단계 진급 시스템 · 필기장 첫 화면 배치 · 입력화면 간격·편집도구 개선 · 전체화면 사진 첨부 유지 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</small><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars" id="sgSomiCommandStars">⭐⭐⭐⭐</b></span></div><div class="toolbar"><button id="add">＋ 새 포스트잇</button><input id="search" type="search" placeholder="제목·내용 검색"><button type="button" class="secondary" id="clearSearch">✕ 검색 초기화</button><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div></div></header>
-<main class="wrap"><section class="sg-rank-panel" id="sgRankPanel" aria-label="우주군 진급 시스템"><div class="sg-rank-head"><strong>🌌 우주군 13단계 진급 시스템</strong><button type="button" id="sgRankCelebrate">✨ 지휘 연출</button></div><div class="sg-rank-avatar"><span class="sg-rank-person" id="sgRankPerson">😎</span><span class="sg-rank-wand" id="sgRankWand">🪄</span><div class="sg-rank-meta"><strong id="sgRankName">일성장군</strong><div id="sgRankStars">⭐</div><div id="sgRankNext"></div></div></div><div class="sg-rank-progress"><span id="sgRankProgress"></span></div><div class="sg-rank-sparks" id="sgRankSparks" aria-live="polite"></div><div class="sg-rank-head"><label>진급 기준일 <input type="date" id="sgRankStart"></label><label><input type="checkbox" id="sgRankMotion" checked> 애니메이션</label><button type="button" id="sgRankBackup">계급 설정 백업</button><button type="button" id="sgRankRestore">설정 복원</button><input type="file" accept="application/json,.json" id="sgRankFile" hidden></div><small style="color:#dbe6ff">계급명 중간 11단계는 임시 명칭입니다. 기존 포스트잇 계급장과 기록은 변경하지 않습니다.</small></section><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><button class="secondary" id="arrange">▦ 겹침 없이 정렬</button><button class="secondary" id="sortTitle">🔢 제목 앞 번호순</button><button class="secondary" id="originalView">↩ 원래대로 보기</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div id="searchResults" class="search-results" hidden></div><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
-<dialog id="photoPreview" class="photo-preview"><div class="photo-view-controls"><button type="button" id="photoClose">✕ 닫기</button><button type="button" id="photoZoomOut">－ 축소</button><output id="photoZoomValue">100%</output><button type="button" id="photoZoomIn">＋ 확대</button><button type="button" id="photoZoomReset">원래 크기</button></div><div id="photoViewStage" class="photo-view-stage"><img id="photoPreviewImg" alt="첨부 사진 확대 및 이동"></div></dialog><dialog id="noteFullscreen"><div class="fullscreen-bar"><strong>🗒️ 개별 포스트잇 전체화면 · 편집 중</strong><div class="sg-full-actions"><button type="button" id="noteFullscreenExit" class="secondary">✕ 나가기</button><button type="button" id="noteFullscreenClose">✓ 저장하고 나가기</button></div></div><div class="fullscreen-content" id="fullscreenContent"><div class="fullscreen-edit-tools" id="fullscreenEditTools"><span class="edit-label">✏️ 빠른 편집</span><button type="button" class="secondary" id="editCopy">복사</button><button type="button" class="secondary" id="editPaste">붙여넣기</button><button type="button" class="secondary" id="editUndo">↶ 필기 되돌리기</button><button type="button" class="secondary" id="editTitle">제목 이동</button><button type="button" class="secondary" id="editBody">본문 이동</button></div></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
+<header id="sgHomeHeader"><div class="wrap">
+<div class="sg-home-line">
+ <div class="sg-home-title"><h1>🗒️ 상근이의 스마트포스트잇 <small>16</small></h1><button type="button" class="secondary" id="sgVersionToggle" aria-controls="sgVersionNotes" aria-expanded="false">v1.5.8</button></div>
+ <button type="button" id="add">＋ 새 포스트잇</button>
+ <button type="button" class="secondary" id="sgSearchToggle" aria-controls="sgSearchBox" aria-expanded="false" aria-label="제목·내용 검색">🔍</button>
+ <div id="sgSearchBox" role="search"><input id="search" type="search" placeholder="제목·내용 검색" aria-label="제목·내용 검색" enterkeyhint="search" autocomplete="off"><button type="button" class="secondary" id="clearSearch" aria-label="검색 초기화" title="검색 초기화">✕</button></div>
+</div></div></header>
+<main class="wrap" id="sgWorkspaceScroll"><section id="sgVersionNotes" hidden aria-label="버전 변경 내용"><strong>v1.5.8</strong><p>검색 입력 · 상단 한 줄 · 전체화면 필기 공간 · 개별 포스트잇 삭제</p><p>v1.5.7 · 버그 수정 · 개별 자동진급·상단 계급장 연동 · 우주군 13단계 진급 시스템 · 필기장 첫 화면 배치 · 입력화면 간격·편집도구 개선 · 전체화면 사진 첨부 유지 · 정렬·전체화면 버튼 수정 · 전체화면·사진 확대·제목본문 구분 · 사진 첨부 · 필기·확대 안정화 · 계급장·음성 입력 · 비공개 즉시 잠금 수정 · 검색 초기화 · 군대식 정렬 · 분류별 헤쳐 모여</p></section><div id="searchResults" class="search-results" hidden></div><section class="sg-rank-panel" id="sgRankPanel" aria-label="우주군 진급 시스템"><div class="sg-rank-head"><strong>🌌 우주군 13단계 진급 시스템</strong><button type="button" id="sgRankCelebrate">✨ 지휘 연출</button></div><div class="sg-rank-avatar"><span class="sg-rank-person" id="sgRankPerson">😎</span><span class="sg-rank-wand" id="sgRankWand">🪄</span><div class="sg-rank-meta"><strong id="sgRankName">일성장군</strong><div id="sgRankStars">⭐</div><div id="sgRankNext"></div></div></div><div class="sg-rank-progress"><span id="sgRankProgress"></span></div><div class="sg-rank-sparks" id="sgRankSparks" aria-live="polite"></div><div class="sg-rank-head"><label>진급 기준일 <input type="date" id="sgRankStart"></label><label><input type="checkbox" id="sgRankMotion" checked> 애니메이션</label><button type="button" id="sgRankBackup">계급 설정 백업</button><button type="button" id="sgRankRestore">설정 복원</button><input type="file" accept="application/json,.json" id="sgRankFile" hidden></div><small style="color:#dbe6ff">계급명 중간 11단계는 임시 명칭입니다. 기존 포스트잇 계급장과 기록은 변경하지 않습니다.</small></section><div class="command-header"><span>대장: 상근 <b class="command-stars">⭐⭐⭐⭐⭐</b></span><span>총사령관: 소미 <b class="command-stars" id="sgSomiCommandStars">⭐⭐⭐⭐</b></span></div><div class="toolbar sg-secondary-tools"><select id="filter" aria-label="분류"><option value="all">전체 분류</option><option value="회사 업무">업무</option><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><select id="status" aria-label="상태"><option value="all">전체</option><option value="open">진행</option><option value="done">완료</option></select><button class="secondary" id="securitySetup">🔐 비밀번호 설정/변경</button><button class="secondary" id="lockPrivate">🔒 비공개 다시 잠금</button><button class="secondary" id="widgetExport">위젯용 내보내기</button><button class="secondary" id="backup">백업</button><button class="secondary" id="restore">복원</button><input hidden type="file" id="file" accept=".json,application/json"></div><div class="stats" id="stats"></div><div class="top-control"><button class="secondary" id="layout">🗂️ 자유 배치</button><button class="secondary" id="arrange">▦ 겹침 없이 정렬</button><button class="secondary" id="sortTitle">🔢 제목 앞 번호순</button><button class="secondary" id="originalView">↩ 원래대로 보기</button><span class="hint" id="modeHint">새 포스트잇을 누르면 바로 손가락으로 필기할 수 있어요.</span></div><div class="zoom-controls" aria-label="포스트잇 내용 확대 축소"><button type="button" id="zoomOut" class="secondary">－ 축소</button><output id="zoomValue">100%</output><button type="button" id="zoomIn" class="secondary">＋ 확대</button><button type="button" id="zoomReset" class="secondary">원래 크기</button></div><p class="hint">화면 상단 메뉴는 그대로 두고 아래 포스트잇 작업 공간만 확대·축소합니다. 작업 공간에서 두 손가락 확대·축소도 가능합니다.</p><div class="board-viewport" id="boardViewport"><div class="board" id="board"></div></div><div id="empty" hidden>아직 포스트잇이 없어요. ＋ 새 포스트잇을 눌러 등록해 보세요.</div></main>
+<dialog id="photoPreview" class="photo-preview"><div class="photo-view-controls"><button type="button" id="photoClose">✕ 닫기</button><button type="button" id="photoZoomOut">－ 축소</button><output id="photoZoomValue">100%</output><button type="button" id="photoZoomIn">＋ 확대</button><button type="button" id="photoZoomReset">원래 크기</button></div><div id="photoViewStage" class="photo-view-stage"><img id="photoPreviewImg" alt="첨부 사진 확대 및 이동"></div></dialog><dialog id="noteFullscreen"><div class="fullscreen-bar"><strong>🗒️ 개별 포스트잇 전체화면 · 편집 중</strong><div class="sg-full-actions"><button type="button" id="noteFullscreenExit" class="secondary">✕ 나가기</button><button type="button" id="noteFullscreenDelete" class="sg-danger">삭제</button><button type="button" id="noteFullscreenClose">✓ 저장하고 나가기</button></div></div><div class="fullscreen-content" id="fullscreenContent"><div class="fullscreen-edit-tools" id="fullscreenEditTools"><span class="edit-label">✏️ 빠른 편집</span><button type="button" class="secondary" id="editCopy">복사</button><button type="button" class="secondary" id="editPaste">붙여넣기</button><button type="button" class="secondary" id="editUndo">↶ 필기 되돌리기</button><button type="button" class="secondary" id="editTitle">제목 이동</button><button type="button" class="secondary" id="editBody">본문 열기</button></div></div></dialog><dialog id="editor"><form id="form"><h2 id="formTitle" style="margin:0">포스트잇 등록</h2><label>제목<input name="title" required maxlength="100" placeholder="할 일 또는 아이디어"></label><label>내용<textarea name="body" placeholder="세부 내용"></textarea></label><div class="row"><label>분류<select name="category"><option>회사 업무</option><option>앱 개발</option><option>앱 테스트</option><option>개선 아이디어</option><option>개인 일정</option><option>중요 메모</option></select><button type="button" class="secondary" id="addCategory">＋ 새 항목</button></label><label>색상<select name="color"><option value="yellow">노랑</option><option value="blue">파랑</option><option value="pink">분홍</option><option value="green">초록</option><option value="purple">보라</option><option value="orange">주황</option></select></label></div><label>관련 앱 (선택)<select name="app"><option value="">선택 안 함</option></select></label><label>예정일 (선택)<input type="date" name="due"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="pinned"> 📌 중요 포스트잇 상단 고정</label><div class="foot"><button type="button" class="secondary" id="cancel">취소</button><button type="submit">저장</button></div></form></dialog>
 <script>
 /* Shared 13-stage rank definition for command panel and individual notes. */
 window.SG_SPACE_RANK_NAMES=['일성장군','이성장군','삼성장군','사성장군','오성장군','육성장군','칠성장군','팔성장군','구성장군','십성장군','은하총사령관','우주총사령관','우주대원수'];
@@ -184,7 +270,7 @@ function refreshPhotoArea(n){
  const full=typeof fullscreenOrigin!=='undefined'&&fullscreenOrigin&&$('noteFullscreen').open&&fullscreenOrigin.n.id===n.id;
  if(full){
   const card=fullscreenOrigin.card,old=card.querySelector('.photo-area');
-  if(old)old.replaceWith(photoArea(n));
+  if(old){const next=photoArea(n);old.replaceWith(next);const entry=fullscreenOrigin.moved.find(x=>x.node===old);if(entry)entry.node=next}
   return;
  }
  render();
@@ -255,7 +341,7 @@ function setupDrawing(canvas,n){
  let drawing=null,activeId=null,source=null,lastTouchAt=0;
  const point=(x,y)=>{const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(x-r.left)/r.width)),Math.max(0,Math.min(1,(y-r.top)/r.height))]};
  const status=canvas.parentElement.querySelector('.draw-status');
- function mark(message){if(status)status.textContent=message}
+ function mark(message){const target=canvas.closest('.note')?.querySelector('.draw-status')||status;if(target)target.textContent=message}
  function begin(x,y,id,kind){if(drawing)return;activeId=id;source=kind;rememberStrokes(n);drawing=canvas.dataset.tool==='eraser'?{eraser:true,points:[point(x,y)]}:{color:canvas.dataset.ink||'#263b56',width:Number(canvas.dataset.width)||2.5,points:[point(x,y)]};if(!drawing.eraser)n.strokes.push(drawing);else eraseAt(drawing.points[0]);redraw(canvas,n);mark(drawing.eraser?'🧽 부분 지우기 중':'✍️ 입력 감지됨 · 손가락을 움직여 보세요')}
  function move(x,y,id,kind){if(!drawing||activeId!==id||source!==kind)return;const p=point(x,y),last=drawing.points[drawing.points.length-1];if(!last||Math.hypot(p[0]-last[0],p[1]-last[1])>.00015){drawing.points.push(p);if(drawing.eraser)eraseAt(p);redraw(canvas,n)}}
  function finish(id,kind){if(!drawing||activeId!==id||source!==kind)return;drawing=null;activeId=null;source=null;clearTimeout(saveTimer);save();mark('✓ 손글씨 저장됨')}
@@ -277,7 +363,7 @@ function syncVisibleEdits(){
  document.querySelectorAll('#board .note').forEach(card=>{const n=notes.find(x=>x.id===card.dataset.id);if(!n)return;
   if(isLocked(n))return;const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
   if(title&&n.title!==title.value)n.title=title.value.slice(0,100);
-  if(body&&n.body!==body.innerText)n.body=body.innerText;
+  if(body){const value=readNoteBody(card,n);if(n.body!==value)n.body=value}
  });
 }
 function bringFront(card,n){
@@ -315,48 +401,71 @@ function bringFront(card,n){
    target.append(node);
    fullscreenOrigin.moved.push({node,marker});
   }
+  function readNoteBody(card,n){
+   const body=card.querySelector('.note-body');
+   if(!body||body.closest('.sg-full-body:not([open])'))return n.body;
+   return body.innerText;
+  }
+  function revealTypedBody(focus=true){
+   if(!fullscreenOrigin)return;
+   const panel=fullscreenOrigin.card.querySelector('.sg-full-body');
+   if(panel)panel.open=true;
+   if(focus)fullscreenOrigin.card.querySelector('.note-body')?.focus();
+  }
+  function deleteNote(n){
+   if(!notes.includes(n)||isLocked(n)||!confirm('이 포스트잇 한 장을 삭제할까요?'))return;
+   syncVisibleEdits();clearTimeout(saveTimer);const previous=notes;notes=notes.filter(x=>x.id!==n.id);
+   if(!save()){notes=previous;return}
+   strokeHistory.delete(n.id);unlockedPrivate.delete(n.id);
+   if(fullscreenOrigin?.n===n){
+    fullscreenOrigin.card.remove();fullscreenOrigin=null;
+    try{sessionStorage.removeItem(SESSION_KEY)}catch(_){}
+    if($('noteFullscreen').open)$('noteFullscreen').close();
+   }
+   render();showSearchResults();
+  }
   function openNoteFullscreen(card,n){
    if(isLocked(n))return;
    const dialog=$('noteFullscreen');if(dialog.open)return;
    fullscreenOrigin={parent:card.parentNode,next:card.nextSibling,card,n,moved:[],snapshot:JSON.stringify({title:n.title,body:n.body,strokes:n.strokes,photos:n.photos,category:n.category,color:n.color,rank:n.rank,spaceRankBase:n.spaceRankBase,spaceRankStart:n.spaceRankStart,titleColor:n.titleColor,bodyColor:n.bodyColor,titleItalic:n.titleItalic,bodyItalic:n.bodyItalic})};try{sessionStorage.setItem(SESSION_KEY,n.id)}catch(_){}
-   const category=card.querySelector('.item-row');
-   const labels=card.querySelectorAll('.sg-field-label');
-   const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
-   const phrase=card.querySelector('.phrase-tools');
-   if(category){category.classList.add('sg-compact-category');moveForFullscreen(category,card)}
-   if(labels.length>=2&&title&&body&&phrase){
-    const grid=el('div','sg-compact-grid');
-    for(const [label,control] of [[labels[0],title],[labels[1],body]]){
-     const field=el('div','sg-compact-field');grid.append(field);
-     moveForFullscreen(label,field);moveForFullscreen(control,field);
-    }
-    const phraseField=el('div','sg-compact-field');phraseField.append(el('div','sg-field-label','⚡ 빠른 문구'));
-    moveForFullscreen(phrase,phraseField);grid.append(phraseField);
-    card.insertBefore(grid,card.firstChild);fullscreenOrigin.grid=grid;
+   const full=el('div','sg-full-page'),quick=el('div','sg-full-quick-row'),titleField=el('div','sg-full-field'),phraseField=el('div','sg-full-field');
+   const title=card.querySelector('.title-input'),body=card.querySelector('.note-body'),phrase=card.querySelector('.phrase-tools');
+   const labels=card.querySelectorAll('.sg-field-label'),ranks=card.querySelectorAll(':scope > .rank-tools'),styles=card.querySelectorAll(':scope > .style-tools');
+   const rank=card.querySelector(':scope > .sg-note-space-rank'),item=card.querySelector(':scope > .item-row'),drawing=card.querySelector('canvas.drawing'),drawTools=card.querySelector(':scope > .drawing-tools');
+   const typed=el('details','sg-full-body'),typedControls=el('div','sg-full-toggles'),more=el('details','sg-full-more'),moreContent=el('div','sg-full-more-tools'),toolRow=el('div','sg-full-toolbar');
+   typed.append(el('summary','','📝 키보드 본문 열기'));more.append(el('summary','','⋯ 더보기'),moreContent);
+   if(labels[0])moveForFullscreen(labels[0],titleField);
+   if(title)moveForFullscreen(title,titleField);
+   phraseField.append(el('div','sg-field-label','⚡ 빠른 문구'));if(phrase)moveForFullscreen(phrase,phraseField);
+   quick.append(titleField,phraseField);
+   if(labels[1])moveForFullscreen(labels[1],typed);
+   if(body)moveForFullscreen(body,typed);
+   if(ranks[1])moveForFullscreen(ranks[1],typedControls);
+   if(styles[1])moveForFullscreen(styles[1],typedControls);
+   typed.append(typedControls);
+   if(ranks[0])moveForFullscreen(ranks[0],moreContent);
+   if(styles[0])moveForFullscreen(styles[0],moreContent);
+   for(const selector of ['.meta','.photo-area','.actions','.created-at']){
+    const x=card.querySelector(':scope > '+selector);if(x)moveForFullscreen(x,moreContent);
    }
-   const workspace=el('div','sg-full-workspace');
-   const sidebar=el('div','sg-full-sidebar'),writing=el('div','sg-full-writing');
-   workspace.append(sidebar,writing);
-   const grid=fullscreenOrigin.grid;
-   if(grid)grid.after(workspace);else card.prepend(workspace);
-   fullscreenOrigin.workspace=workspace;
-   // Reuse original controls and canvas; no copies, no stroke-data conversion.
-   for(const selector of ['.rank-tools','.sg-note-space-rank','.item-row','.style-tools','.photo-area']){
-    for(const node of [...card.querySelectorAll(':scope > '+selector)])moveForFullscreen(node,sidebar);
-   }
-   for(const selector of ['.drawing-tools','canvas.drawing','.draw-status']){
-    const node=card.querySelector(':scope > '+selector);if(node)moveForFullscreen(node,writing);
-   }
+   const setup=el('div','sg-full-setup');if(rank)moveForFullscreen(rank,setup);if(item)moveForFullscreen(item,setup);
+   if(drawTools)moveForFullscreen(drawTools,toolRow);
+   const quickTools=el('div','sg-full-toggles');quickTools.append(typed,more);
+   full.append(quick,setup,toolRow,quickTools);
+   const drawStatus=card.querySelector(':scope > .draw-status');if(drawStatus)moveForFullscreen(drawStatus,full);
+   if(drawing)moveForFullscreen(drawing,full);
+   card.append(full);fullscreenOrigin.workspace=full;
    $('fullscreenContent').append(card);
    dialog.showModal();
    $('fullscreenContent').scrollTop=0;
-   requestAnimationFrame(()=>{const canvas=card.querySelector('canvas.drawing');if(canvas)redraw(canvas,n)});
+   requestAnimationFrame(()=>{if(drawing)redraw(drawing,n)});
   }
+
   function closeNoteFullscreen(shouldArrange=false,discard=false){
    const dialog=$('noteFullscreen');if(!fullscreenOrigin){if(dialog.open)dialog.close();return}
    const {parent,next,card,n,moved,grid,workspace}=fullscreenOrigin;
    const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');
-   if(discard){const previous=JSON.parse(fullscreenOrigin.snapshot);Object.assign(n,previous);strokeHistory.delete(n.id)}else{if(title)n.title=title.value.slice(0,100);if(body)n.body=body.innerText}
+   if(discard){const previous=JSON.parse(fullscreenOrigin.snapshot);Object.assign(n,previous);strokeHistory.delete(n.id)}else{if(title)n.title=title.value.slice(0,100);if(body)n.body=readNoteBody(card,n)}
    // Restore original node order before returning to the board.
    for(const {node,marker} of moved){marker.parentNode.insertBefore(node,marker);marker.remove()}
    if(grid)grid.remove();if(workspace)workspace.remove();
@@ -367,12 +476,13 @@ function bringFront(card,n){
    if(shouldArrange)requestAnimationFrame(()=>arrangeNotes(true,true));
   }
 // Quick edit tools operate on the currently open note without re-rendering it.
-  $('editCopy').onclick=async()=>{if(!fullscreenOrigin)return;const n=fullscreenOrigin.n;const card=fullscreenOrigin.card;const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');const value=[title?title.value:n.title,body?body.innerText:n.body].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);alert('제목과 본문을 복사했어요.')}catch(e){prompt('복사할 텍스트',value)}};
-  $('editPaste').onclick=async()=>{if(!fullscreenOrigin)return;const card=fullscreenOrigin.card,n=fullscreenOrigin.n,body=card.querySelector('.note-body');if(!body)return;try{const value=await navigator.clipboard.readText();if(!value){alert('붙여넣을 텍스트가 없어요.');return}const existing=body.innerText;body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}catch(e){const value=prompt('붙여넣을 텍스트를 입력해 주세요');if(value===null)return;const existing=body.innerText;body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}};
+  $('editCopy').onclick=async()=>{if(!fullscreenOrigin)return;const n=fullscreenOrigin.n;const card=fullscreenOrigin.card;const title=card.querySelector('.title-input'),body=card.querySelector('.note-body');const value=[title?title.value:n.title,readNoteBody(card,n)].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);alert('제목과 본문을 복사했어요.')}catch(e){prompt('복사할 텍스트',value)}};
+  $('editPaste').onclick=async()=>{if(!fullscreenOrigin)return;const card=fullscreenOrigin.card,n=fullscreenOrigin.n,body=card.querySelector('.note-body');if(!body)return;try{const value=await navigator.clipboard.readText();if(!value){alert('붙여넣을 텍스트가 없어요.');return}const existing=readNoteBody(card,n);revealTypedBody(false);body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}catch(e){const value=prompt('붙여넣을 텍스트를 입력해 주세요');if(value===null)return;const existing=readNoteBody(card,n);revealTypedBody(false);body.textContent=existing+(existing&&!existing.endsWith('\n')?'\n':'')+value;n.body=body.innerText;scheduleSave();body.focus()}};
   $('editUndo').onclick=()=>{if(!fullscreenOrigin)return;const {card,n}=fullscreenOrigin;const canvas=card.querySelector('canvas.drawing');if(canvas)undoStrokes(n,canvas)};
   $('editTitle').onclick=()=>{if(fullscreenOrigin)fullscreenOrigin.card.querySelector('.title-input')?.focus()};
-  $('editBody').onclick=()=>{if(fullscreenOrigin)fullscreenOrigin.card.querySelector('.note-body')?.focus()};
- $('noteFullscreenClose').onclick=()=>closeNoteFullscreen(false);$('noteFullscreenExit').onclick=()=>{if(!fullscreenOrigin)return;const f=fullscreenOrigin;const current={title:f.card.querySelector('.title-input')?.value||'',body:f.card.querySelector('.note-body')?.innerText||'',strokes:f.n.strokes,photos:f.n.photos,category:f.n.category,color:f.n.color,rank:f.n.rank,spaceRankBase:f.n.spaceRankBase,spaceRankStart:f.n.spaceRankStart,titleColor:f.n.titleColor,bodyColor:f.n.bodyColor,titleItalic:f.n.titleItalic,bodyItalic:f.n.bodyItalic};if(JSON.stringify(current)!==f.snapshot&&!confirm('전체화면에서 변경한 내용을 저장하지 않고 나갈까요?'))return;closeNoteFullscreen(false,true)};
+  $('editBody').onclick=()=>{if(!fullscreenOrigin)return;const typed=fullscreenOrigin.card.querySelector('.sg-full-body');if(typed?.open){typed.open=false}else revealTypedBody(true)};
+ $('noteFullscreenDelete').onclick=()=>{if(fullscreenOrigin)deleteNote(fullscreenOrigin.n)};
+ $('noteFullscreenClose').onclick=()=>closeNoteFullscreen(false);$('noteFullscreenExit').onclick=()=>{if(!fullscreenOrigin)return;const f=fullscreenOrigin;const current={title:f.card.querySelector('.title-input')?.value||'',body:readNoteBody(f.card,f.n),strokes:f.n.strokes,photos:f.n.photos,category:f.n.category,color:f.n.color,rank:f.n.rank,spaceRankBase:f.n.spaceRankBase,spaceRankStart:f.n.spaceRankStart,titleColor:f.n.titleColor,bodyColor:f.n.bodyColor,titleItalic:f.n.titleItalic,bodyItalic:f.n.bodyItalic};if(JSON.stringify(current)!==f.snapshot&&!confirm('전체화면에서 변경한 내용을 저장하지 않고 나갈까요?'))return;closeNoteFullscreen(false,true)};
  $('noteFullscreen').addEventListener('cancel',e=>{e.preventDefault();closeNoteFullscreen()});
  let photoScale=1,photoX=0,photoY=0;
  const photoImg=$('photoPreviewImg'),photoStage=$('photoViewStage');
@@ -406,7 +516,7 @@ function bringFront(card,n){
  photoStage.addEventListener('pointerup',()=>mouseDrag=null);
  photoStage.addEventListener('pointercancel',()=>mouseDrag=null);
  photoStage.addEventListener('wheel',e=>{e.preventDefault();changePhotoZoom(photoScale+(e.deltaY<0?.15:-.15))},{passive:false});
- function render(){if($('noteFullscreen').open&&fullscreenOrigin){const c=fullscreenOrigin.card;const t=c.querySelector('.title-input'),b=c.querySelector('.note-body');if(t)fullscreenOrigin.n.title=t.value.slice(0,100);if(b)fullscreenOrigin.n.body=b.innerText;const {parent,next,moved,grid,workspace}=fullscreenOrigin;for(const {node,marker} of moved){marker.parentNode.insertBefore(node,marker);marker.remove()}if(grid)grid.remove();if(workspace)workspace.remove();c.querySelector('.item-row')?.classList.remove('sg-compact-category');if(next&&next.parentNode===parent)parent.insertBefore(c,next);else parent.append(c);fullscreenOrigin=null;try{sessionStorage.removeItem(SESSION_KEY)}catch(_){}$('noteFullscreen').close();save()}syncVisibleEdits();const board=$('board');board.replaceChildren();board.style.zoom=String(boardZoom);board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'분류·상태 선택 시 해당 포스트잇만 헤쳐 모여 · 원래대로 보기로 복귀':'손가락 필기 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
+ function render(){if($('noteFullscreen').open&&fullscreenOrigin){const c=fullscreenOrigin.card;const t=c.querySelector('.title-input'),b=c.querySelector('.note-body');if(t)fullscreenOrigin.n.title=t.value.slice(0,100);if(b)fullscreenOrigin.n.body=readNoteBody(c,fullscreenOrigin.n);const {parent,next,moved,grid,workspace}=fullscreenOrigin;for(const {node,marker} of moved){marker.parentNode.insertBefore(node,marker);marker.remove()}if(grid)grid.remove();if(workspace)workspace.remove();c.querySelector('.item-row')?.classList.remove('sg-compact-category');if(next&&next.parentNode===parent)parent.insertBefore(c,next);else parent.append(c);fullscreenOrigin=null;try{sessionStorage.removeItem(SESSION_KEY)}catch(_){}$('noteFullscreen').close();save()}syncVisibleEdits();const board=$('board');board.replaceChildren();board.style.zoom=String(boardZoom);board.classList.toggle('desk',desk);$('layout').textContent=desk?'📋 목록 보기':'🗂️ 자유 배치';$('modeHint').textContent=desk?'분류·상태 선택 시 해당 포스트잇만 헤쳐 모여 · 원래대로 보기로 복귀':'손가락 필기 · 손잡이로 순서 변경';const list=sorted();$('stats').textContent=`전체 ${notes.length}개 · 미완료 ${notes.filter(n=>!n.done).length}개 · 완료 ${notes.filter(n=>n.done).length}개`;list.forEach((n,i)=>{let card=el('article','note '+n.color+(n.done?' done':'')+(n.pinned?' pinned':''));card.dataset.id=n.id;if(desk){card.style.zIndex=String((n.z||0)+10);card.addEventListener('pointerdown',()=>focusNote(card,n),{passive:true});card.addEventListener('touchstart',()=>focusNote(card,n),{passive:true});card.addEventListener('click',()=>focusNote(card,n))}
 let handle=el('div','drag-handle','⠿ 이동 / 순서 변경');card.append(handle);
 if(isLocked(n)){
  card.classList.add('private-locked');
@@ -453,7 +563,7 @@ card.append(makeStyleRow('title'),makeStyleRow('body'));
 const phraseRow=el('div','phrase-tools');phraseRow.append(el('span','tool-label','빠른 문구'));const groupSelect=el('select');groupSelect.setAttribute('aria-label','빠른 문구 분류');phraseGroups.forEach(g=>{const o=el('option','',g);o.value=g;groupSelect.append(o)});const phraseSelect=el('select');phraseSelect.setAttribute('aria-label','자주 쓰는 문구 선택');function fillPhrases(){phraseSelect.replaceChildren();const placeholder=el('option','','문구 선택');placeholder.value='';phraseSelect.append(placeholder);const group=groupSelect.value;const items=phrases.filter(p=>(phraseGroupData[p]||(phraseGroups.includes(p)?p:'업무'))===group);items.forEach(p=>{const o=el('option','',p);o.value=p;phraseSelect.append(o)})}groupSelect.onchange=fillPhrases;fillPhrases();phraseSelect.onchange=()=>{if(!phraseSelect.value)return;const v=phraseSelect.value;n.body=n.body?n.body+(n.body.endsWith('\n')?'':'\n')+v:v;body.textContent=n.body;phraseSelect.value='';scheduleSave()};phraseRow.append(groupSelect,phraseSelect,btn('＋ 문구',()=>{const v=prompt(groupSelect.value+' 자주 쓰는 문구 추가 (최대 40자)');if(v===null)return;const t=v.trim().slice(0,40);if(!t)return;if(!phrases.includes(t))phrases.push(t);phraseGroupData[t]=groupSelect.value;savePhrases();fillPhrases();phraseSelect.value=t}),btn('문구 삭제',()=>{const v=phraseSelect.value;if(!v){alert('삭제할 문구를 먼저 선택해 주세요.');return}if(!confirm('문구 목록에서 삭제할까요?'))return;phrases=phrases.filter(x=>x!==v);delete phraseGroupData[v];savePhrases();fillPhrases()}));card.append(phraseRow);
 card.append(photoArea(n));
 let tools=el('div','drawing-tools');let ink=el('select');ink.setAttribute('aria-label','펜 색상');[['#0066ff','🔵 파랑 펜'],['#000000','⚫ 검정 펜'],['#d53b49','빨강 펜'],['#24834a','초록 펜']].forEach(([v,t])=>{let o=el('option','',t);o.value=v;ink.append(o)});let width=el('select');width.setAttribute('aria-label','펜 굵기');[[0.4,'0.4 매우 얇게'],[0.7,'0.7'],[1,'1.0 얇게'],[1.5,'1.5'],[2,'2.0'],[3.5,'3.5 보통'],[6,'6.0 굵게']].forEach(([v,t])=>{let o=el('option','',t);o.value=v;width.append(o)});let canvas=el('canvas','drawing');width.value=String(defaultPenWidth);canvas.dataset.ink=ink.value;canvas.dataset.width=width.value;ink.onchange=()=>canvas.dataset.ink=ink.value;width.onchange=()=>{canvas.dataset.width=width.value;defaultPenWidth=Number(width.value);try{localStorage.setItem(PEN_KEY,width.value)}catch(_){}};let erase=btn('🧽 지우개',()=>{canvas.dataset.tool=canvas.dataset.tool==='eraser'?'pen':'eraser';erase.textContent=canvas.dataset.tool==='eraser'?'✏️ 펜으로':'🧽 지우개';erase.classList.toggle('eraser-active',canvas.dataset.tool==='eraser')});canvas.dataset.tool='pen';tools.append(ink,width,erase,btn('↶ 되돌리기',()=>undoStrokes(n,canvas)),btn('전체 지우기',()=>{if(confirm('이 포스트잇의 손글씨를 모두 지울까요? 되돌리기가 가능합니다.')){rememberStrokes(n);n.strokes=[];redraw(canvas,n);scheduleSave()}}));card.append(tools,canvas);let drawStatus=el('div','draw-status','☝️ 아래 점선 영역을 손가락으로 그려 보세요');drawStatus.style.cssText='font-size:12px;color:#34475b;margin:4px 0 8px';card.append(drawStatus);setupDrawing(canvas,n);
-let actions=el('div','actions');if(desk)actions.append(btn('⬆ 맨 앞으로',()=>focusNote(card,n)));const privacyBtn=btn(n.private?'🛡️ 비공개 해제':'🛡️ 비공개 설정',()=>togglePrivate(n));const lockBtn=btn(n.private?'🟢 🔓 열림 · 잠그기':'🔐 보안 설정',()=>{if(n.private){syncVisibleEdits();unlockedPrivate.delete(n.id);render()}else $('securitySetup').click()});lockBtn.classList.add('sg-lock-state');if(n.private)lockBtn.classList.add('unlocked');actions.append(privacyBtn,lockBtn);actions.append(btn('📤 스마트메모로 보내기',()=>exportToSmartMemo(n)));actions.append(btn('🎨 색상',()=>{n.color=colors[(colors.indexOf(n.color)+1)%colors.length];save();render()}),(()=>{const b=btn(n.pinned?'📌 고정 해제':'📍 고정',()=>{n.pinned=!n.pinned;save();render()});b.classList.add(n.pinned?'sg-pin-on':'sg-pin-off');return b})(),btn(n.done?'↩ 완료 취소':'✓ 완료',()=>{n.done=!n.done;save();render()},false),btn('복사',async()=>{let text=[n.title,n.body].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(text);alert('입력된 텍스트를 복사했습니다. 손글씨는 이미지로 보존됩니다.')}catch(e){prompt('복사할 텍스트',text)}}),btn('상세 설정',()=>openEditor(n)),btn('삭제',()=>{if(confirm('이 포스트잇을 삭제할까요?')){notes=notes.filter(x=>x.id!==n.id);save();render()}}));card.append(actions);let createdAt=el('div','created-at','📅 작성 '+formatCreatedAt(n.created));createdAt.title='포스트잇 최초 작성 날짜와 시간';card.append(createdAt);
+let actions=el('div','actions');if(desk)actions.append(btn('⬆ 맨 앞으로',()=>focusNote(card,n)));const privacyBtn=btn(n.private?'🛡️ 비공개 해제':'🛡️ 비공개 설정',()=>togglePrivate(n));const lockBtn=btn(n.private?'🟢 🔓 열림 · 잠그기':'🔐 보안 설정',()=>{if(n.private){syncVisibleEdits();unlockedPrivate.delete(n.id);render()}else $('securitySetup').click()});lockBtn.classList.add('sg-lock-state');if(n.private)lockBtn.classList.add('unlocked');actions.append(privacyBtn,lockBtn);actions.append(btn('📤 스마트메모로 보내기',()=>exportToSmartMemo(n)));actions.append(btn('🎨 색상',()=>{n.color=colors[(colors.indexOf(n.color)+1)%colors.length];save();render()}),(()=>{const b=btn(n.pinned?'📌 고정 해제':'📍 고정',()=>{n.pinned=!n.pinned;save();render()});b.classList.add(n.pinned?'sg-pin-on':'sg-pin-off');return b})(),btn(n.done?'↩ 완료 취소':'✓ 완료',()=>{n.done=!n.done;save();render()},false),btn('복사',async()=>{let text=[n.title,n.body].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(text);alert('입력된 텍스트를 복사했습니다. 손글씨는 이미지로 보존됩니다.')}catch(e){prompt('복사할 텍스트',text)}}),btn('상세 설정',()=>openEditor(n)),btn('삭제',()=>deleteNote(n)));card.append(actions);let createdAt=el('div','created-at','📅 작성 '+formatCreatedAt(n.created));createdAt.title='포스트잇 최초 작성 날짜와 시간';card.append(createdAt);
 if(desk){let col=Math.max(1,Math.floor((board.clientWidth-24)/260));let x=n.x===null?(i%col)*260+12:n.x,y=n.y===null?Math.floor(i/col)*520+12:n.y;card.style.left=Math.min(Math.max(0,x),Math.max(0,board.clientWidth-Math.min(245,board.clientWidth-20)))+'px';card.style.top=Math.max(0,y)+'px'}
 board.append(card);setupDrag(handle,card,n);});$('empty').hidden=list.length>0;if(desk){let bottom=Math.max(600,...list.map((n,i)=>{let card=board.children[i];return (parseFloat(card.style.top)||0)+card.offsetHeight+25}));board.style.minHeight=bottom+'px';if(arrangementPending){arrangementPending=false;requestAnimationFrame(()=>arrangeNotes(true))}else if(temporaryArrange||viewSort==='title'||$('filter').value!=='all'||$('status').value!=='all'){requestAnimationFrame(()=>arrangeNotes(false))}}else board.style.minHeight='';}
 function arrangeNotes(persist=true,singleColumn=false){
@@ -471,7 +581,7 @@ function arrangeNotes(persist=true,singleColumn=false){
 $('arrange').onclick=()=>{syncVisibleEdits();if(!desk){desk=true;try{localStorage.setItem(LAYOUT,'desk')}catch(_){}}temporaryArrange=true;render()};
 $('sortTitle').onclick=()=>{syncVisibleEdits();viewSort='title';temporaryArrange=true;if(!desk){desk=true;localStorage.setItem(LAYOUT,'desk')}render()};
 $('originalView').onclick=()=>{syncVisibleEdits();viewSort='original';temporaryArrange=false;$('search').value='';$('filter').value='all';$('status').value='all';showSearchResults();render()};
-$('clearSearch').onclick=()=>{syncVisibleEdits();$('search').value='';$('search').blur();showSearchResults();render()};
+$('clearSearch').onclick=()=>{syncVisibleEdits();$('search').value='';$('search').focus({preventScroll:true});refreshSearchBoard()};
 function openNoteById(id){
  const n=notes.find(x=>x.id===id);if(!n)return;
  $('search').value='';$('searchResults').hidden=true;render();
@@ -508,7 +618,29 @@ function openEditor(n){if($('noteFullscreen').open)closeNoteFullscreen(false);le
 for(let a of apps){let o=el('option','',a);o.value=a;$('form').elements.app.append(o)}$('form').elements.category.onchange=e=>{$('form').elements.color.value=categoryColors[e.target.value]||'yellow'};
 $('add').onclick=()=>{syncVisibleEdits();clearTimeout(saveTimer);save();let n=clean({id:uid(),z:++highestZ,title:'',body:'',category:'개선 아이디어',color:colors[notes.length%colors.length],created:new Date().toISOString(),order:Math.max(0,...notes.map(x=>x.order))+1});notes.push(n);save();$('search').value='';$('filter').value='all';$('status').value='all';render();let card=[...document.querySelectorAll('.note')].find(x=>x.dataset.id===n.id);card?.scrollIntoView({behavior:'smooth',block:'nearest'});};
 $('layout').onclick=()=>{desk=!desk;try{localStorage.setItem(LAYOUT,desk?'desk':'list')}catch(e){}render()};$('cancel').onclick=()=>$('editor').close();$('form').onsubmit=e=>{e.preventDefault();let f=e.currentTarget.elements,n=notes.find(x=>x.id===$('form').dataset.edit);if(!n)return;Object.assign(n,{title:f.title.value.slice(0,100),body:f.body.value,category:f.category.value,color:f.color.value,app:f.app.value,due:f.due.value,pinned:f.pinned.checked});save();$('editor').close();render()};
-for(let id of ['search','filter','status'])$(id).addEventListener('input',()=>{render();showSearchResults()});
+ const searchInput=$('search'),searchToggle=$('sgSearchToggle'),headerLine=searchInput.closest('.sg-home-line');
+ let compositionActive=false,searchRAF=0;
+ function refreshSearchBoard(){render();showSearchResults();if(searchInput.value.trim())$('sgWorkspaceScroll').scrollTop=0;}
+ function scheduleSearchRefresh(){if(searchRAF)cancelAnimationFrame(searchRAF);searchRAF=requestAnimationFrame(()=>{searchRAF=0;if(!compositionActive)refreshSearchBoard()});}
+ searchInput.addEventListener('compositionstart',()=>{compositionActive=true;});
+ searchInput.addEventListener('compositionend',()=>{compositionActive=false;scheduleSearchRefresh()});
+ searchInput.addEventListener('input',e=>{if(!compositionActive&&!e.isComposing)scheduleSearchRefresh()});
+ searchInput.addEventListener('search',()=>{if(!compositionActive)scheduleSearchRefresh()});
+ searchInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing&&!compositionActive){e.preventDefault();scheduleSearchRefresh();}
+  if(e.key==='Escape'&&!compositionActive&&headerLine.classList.contains('sg-search-open')){headerLine.classList.remove('sg-search-open');searchToggle.setAttribute('aria-expanded','false');searchToggle.focus({preventScroll:true});}
+ });
+ for(const id of ['filter','status'])$(id).addEventListener('change',refreshSearchBoard);
+ searchToggle.onclick=()=>{
+  const open=headerLine.classList.toggle('sg-search-open');searchToggle.setAttribute('aria-expanded',String(open));
+  if(open)searchInput.focus({preventScroll:true});else searchInput.blur();
+ };
+ $('sgVersionToggle').onclick=()=>{
+  const details=$('sgVersionNotes');details.hidden=!details.hidden;
+  $('sgVersionToggle').setAttribute('aria-expanded',String(!details.hidden));
+  if(!details.hidden)$('sgWorkspaceScroll').scrollTop=0;
+ };
+
 function download(data,name){let url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 $('widgetExport').onclick=()=>download(JSON.stringify({updated:new Date().toISOString(),notes:sorted().filter(n=>!n.done&&!n.private).map(n=>({title:n.title,body:n.body,category:n.category,color:n.color,app:n.app,pinned:n.pinned}))},null,2),'postit_widget.json');
 $('backup').onclick=()=>{syncVisibleEdits();clearTimeout(saveTimer);save();download(JSON.stringify({app:'sanggeun-smart-postit',version:3,exportedAt:new Date().toISOString(),phrases,categories,notes},null,2),'smart_postit_backup_'+new Date().toISOString().slice(0,10)+'.json')};
